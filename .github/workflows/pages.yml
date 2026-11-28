@@ -2,9 +2,6 @@ name: Publish static portfolio
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/pages.yml', 'scripts/archive.sha256', 'scripts/import-export.py']
-  release:
-    types: [published]
   workflow_dispatch:
 permissions:
   contents: write
@@ -30,7 +27,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- '*.html' '*.css' '*.js' '*.svg' '.nojekyll' wp-content wp-includes
+          git add -- '*.html' '*.css' '*.js' '*.svg' '.nojekyll' wp-content wp-includes scripts/imported.sha256
           if ! git diff --cached --quiet; then
             git commit -m 'Import complete static portfolio from local export'
             git push origin HEAD:main
@@ -50,3 +47,4 @@ jobs:
       - name: Deploy portfolio
         id: deployment
         uses: actions/deploy-pages@v4
+
